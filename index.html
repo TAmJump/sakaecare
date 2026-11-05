@@ -292,37 +292,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <div class="contact">
         <div>
-          <form id="contactForm" novalidate>
-            <div id="fields">
-              <label for="f-name">お名前 <i>*</i></label>
-              <input id="f-name" name="name" required autocomplete="name">
-              <label for="f-email">メールアドレス <i>*</i></label>
-              <input id="f-email" name="email" type="email" required autocomplete="email">
-              <label for="f-cat">お問い合わせ種別 <i>*</i></label>
-              <select id="f-cat" name="category" required>
-                <option value="">選択してください</option>
-                <option>DX事業について</option>
-                <option>医療事業について</option>
-                <option>介護事業について</option>
-                <option>採用について</option>
-                <option>その他</option>
-              </select>
-              <label for="f-msg">お問い合わせ内容 <i>*</i></label>
-              <textarea id="f-msg" name="message" required></textarea>
-              <button class="btn" type="submit">入力内容を確認する</button>
-            </div>
-            <div class="confirm" id="confirm" aria-live="polite">
-              <dl>
-                <dt>お名前</dt><dd id="c-name"></dd>
-                <dt>メールアドレス</dt><dd id="c-email"></dd>
-                <dt>お問い合わせ種別</dt><dd id="c-cat"></dd>
-                <dt>お問い合わせ内容</dt><dd id="c-msg"></dd>
-              </dl>
-              <button class="btn line" type="button" id="back">修正する</button>
-              <button class="btn" type="button" id="send">送信する</button>
-            </div>
-            <p class="note" id="note" role="status"></p>
-          </form>
+          <div class="tj-contact" data-project="scsgo" data-accent="var(--accent)"></div>
         </div>
         <div>
           <div class="lbl">MAIL</div>
@@ -350,35 +320,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   </div>
 </footer>
 
-<script>
-(function(){
-  var URL='https://tamjump-contact-api.animalb001.workers.dev/contact';
-  var f=document.getElementById('contactForm'),fields=document.getElementById('fields'),cf=document.getElementById('confirm'),note=document.getElementById('note');
-  function v(n){return f.elements[n].value.trim();}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();note.textContent='';note.className='note';
-    var miss=['name','email','category','message'].filter(function(n){return !v(n);});
-    if(miss.length){note.textContent='未入力の項目があります。';note.className='note err';f.elements[miss[0]].focus();return;}
-    if(!f.elements.email.checkValidity()){note.textContent='メールアドレスの形式をご確認ください。';note.className='note err';f.elements.email.focus();return;}
-    document.getElementById('c-name').textContent=v('name');
-    document.getElementById('c-email').textContent=v('email');
-    document.getElementById('c-cat').textContent=v('category');
-    document.getElementById('c-msg').textContent=v('message');
-    fields.style.display='none';cf.style.display='block';document.getElementById('send').focus();
-  });
-  document.getElementById('back').addEventListener('click',function(){cf.style.display='none';fields.style.display='block';f.elements.name.focus();});
-  document.getElementById('send').addEventListener('click',function(){
-    var b=this;b.disabled=true;b.textContent='送信中…';
-    fetch(URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:'scsgo',name:v('name'),email:v('email'),category:v('category'),message:v('message')})})
-    .then(function(r){return r.json().then(function(d){if(!r.ok||!d.success)throw new Error();return d;});})
-    .then(function(d){
-      f.innerHTML='<div class="done"><strong>ありがとうございます。</strong><p>お問い合わせを受け付けました。確認メールをお送りしましたのでご確認ください。</p>'+(d.receiptId?'<div class="receipt"></div><p class="note">この番号はお問い合わせ時の照会にご利用いただけます。</p>':'')+'</div>';
-      if(d.receiptId)f.querySelector('.receipt').textContent=d.receiptId;
-    })
-    .catch(function(){b.disabled=false;b.textContent='送信する';note.textContent='送信に失敗しました。時間をおいて再度お試しいただくか、info@115en.com までご連絡ください。';note.className='note err';});
-  });
-})();
-</script>
+<script src="https://115en.com/js/contact-form.js" defer></script>
 <!-- 115en-nav -->
 <nav aria-label="グループナビ" style="position:fixed;left:max(14px,env(safe-area-inset-left,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9998;display:flex;gap:6px;font:700 11.5px/1 'Archivo','Helvetica Neue',Arial,sans-serif;letter-spacing:.08em">
 <a href="https://115en.com/#enter" onclick="if(history.length>1&&document.referrer){event.preventDefault();history.back();}" style="display:inline-flex;align-items:center;gap:6px;padding:9px 14px;background:#fff;color:#111;border:1px solid #111;border-radius:999px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.08)">&larr; 戻る</a>

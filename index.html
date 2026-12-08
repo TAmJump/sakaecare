@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>株式会社さかえケアサービス | すべてのイノチを∞にツナぐ</title>
-<meta name="description" content="株式会社さかえケアサービスは、DX・医療・介護の3つの事業で、地域の医療と介護をつなぐ会社です。訪問看護ステーション（練馬）を運営しています。">
+<meta name="description" content="株式会社さかえケアサービスは、DX・医療・介護の3つの事業で、地域の医療と介護をつなぐ会社です。練馬区の医療・介護・身元保証のネットワークの一員です。">
 <meta property="og:title" content="株式会社さかえケアサービス">
 <meta property="og:description" content="すべてのイノチを∞にツナぐ。DX・医療・介護">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 :root{
-  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f7f6f2; --accent:#C8467A; --accent-ink:#A0335F;
+  --bg:#ffffff; --fg:#111111; --muted:#6b6b6b; --line:#e3e3e3; --soft:#f7f6f2; --accent:#C8467A; --accent-ink:#A0335F; --hero-bg:#C8467A; --hero-ink:#111111;
   --en:"Archivo","Helvetica Neue",Arial,sans-serif;
   --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
   --side:max(20px,4vw);
@@ -25,7 +25,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.9 var(--jp);-webk
 a{color:inherit}
 .inner{max-width:1200px;margin:0 auto;padding-left:max(var(--side),env(safe-area-inset-left,0px));padding-right:max(var(--side),env(safe-area-inset-right,0px))}
 /* header */
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:10;background:var(--hero-bg);border-bottom:1px solid rgba(17,17,17,.16)}
+header .logo small{color:rgba(17,17,17,.72)}
+header nav a::after{background:var(--hero-ink)}
 header .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{font-family:var(--en);font-weight:800;font-size:22px;letter-spacing:.01em;text-decoration:none;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
 .logo small{font-family:var(--jp);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -33,15 +35,46 @@ nav{display:flex;gap:26px}
 nav a{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.12em;text-decoration:none;position:relative;padding:4px 0}
 nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--accent);transition:right .25s}
 nav a:hover::after,nav a:focus-visible::after{right:0}
-/* hero */
-.hero{padding-block:clamp(72px,12vw,150px) clamp(56px,8vw,110px);border-bottom:1px solid var(--line)}
-.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(60px,13vw,176px);line-height:.9;letter-spacing:-.03em}
-.hero h1 span{color:var(--accent)}
-.hero .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:clamp(28px,4vw,48px);align-items:end}
-.hero .lead p{margin:0}
-.hero .name{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.04em}
-.hero .name em{display:block;font-style:normal;font-size:.62em;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-top:6px}
-.hero .desc{color:var(--muted);font-size:15px}
+/* hero（GMS型：一面テーマカラー） */
+.hero{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);min-height:calc(100svh - 64px);padding-block:clamp(48px,7vw,96px) clamp(36px,5vw,64px);display:flex;align-items:center;border:0}
+.hero .inner{position:relative;z-index:1;width:100%}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 48px}
+.hero h1{margin:0;font-family:var(--en);font-weight:800;font-size:clamp(52px,9vw,128px);line-height:.9;letter-spacing:-.02em}
+.hero .icons{display:grid;grid-template-columns:repeat(3,auto);gap:clamp(16px,3vw,44px);margin:0;padding:0;list-style:none}
+.hero .icons li{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero .icons img{height:clamp(58px,7.5vw,104px);width:auto}
+.hero .icons b{font-family:var(--en);font-weight:800;font-size:clamp(11px,1.15vw,16px);letter-spacing:.06em}
+.hero .line{display:block;width:calc(100% + 2*var(--side));max-width:none;margin:clamp(28px,4vw,52px) calc(-1*var(--side)) 0;height:auto;color:var(--hero-ink)}
+.hero .tag{margin:clamp(22px,3vw,40px) 0 0;font-weight:800;line-height:.95;letter-spacing:-.01em}
+.hero .tag span{display:block;font-size:clamp(30px,4.8vw,68px)}
+.hero .tag svg.inf{display:block;height:clamp(70px,11vw,150px);width:auto;margin:clamp(6px,1vw,14px) 0}
+.hero .tag .big{font-family:var(--en);font-size:clamp(96px,16vw,236px);line-height:.82;letter-spacing:-.03em}
+.hero .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:clamp(28px,4vw,52px);font-family:var(--en);font-weight:700;font-size:clamp(13px,1.3vw,17px);letter-spacing:.5em}
+.hero .base small{font:inherit;letter-spacing:.16em;font-size:.82em}
+.intro{padding-block:clamp(48px,7vw,88px);border-bottom:1px solid var(--line)}
+.intro .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.intro .lead p{margin:0}
+.intro .name{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.04em}
+.intro .name em{display:block;font-style:normal;font-size:.62em;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+.intro .desc{color:var(--muted);font-size:15px}
+/* network */
+.netgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg);border-left:1px solid var(--line)}
+.netgrid>div{padding:22px 22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.netgrid small{display:block;font-family:var(--en);font-weight:700;font-size:11.5px;letter-spacing:.14em;color:var(--muted)}
+.netgrid b{display:block;margin-top:6px;font-size:17px;line-height:1.5}
+.netgrid span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.75}
+.netgrid .me{background:var(--hero-bg);color:var(--hero-ink)}
+.netgrid .me small,.netgrid .me span{color:inherit;opacity:.82}
+.netgrid .core{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--fg);margin:-1px}
+.netgrid .core strong{font-family:var(--en);font-weight:800;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.01em;line-height:1}
+.netgrid .core em{font-style:normal;margin-top:8px;font-size:13.5px;font-weight:700}
+@media (max-width:860px){
+  .intro .lead{grid-template-columns:1fr}
+  .hero .icons{justify-content:start}
+  .netgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .netgrid .core{grid-column:1/-1;grid-row:1;padding:28px 16px}
+}
+@media (max-width:440px){.netgrid b{font-size:15px}.netgrid>div{padding:16px 14px 18px}}
 /* sections */
 section.block{padding-block:clamp(72px,10vw,128px);border-bottom:1px solid var(--line)}
 section.block.soft{background:var(--soft)}
@@ -130,7 +163,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .grid3>article,.grid3>article+article,.grid4>article:nth-child(3n+1),.mv>div,.mv>div+div,.contact>div,.contact>div+div{padding:24px 0;border-left:0}
   .message{grid-template-columns:1fr}
   dl.table div{grid-template-columns:1fr;gap:4px}
-  .hero .lead{grid-template-columns:1fr}
   footer .inner{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -139,6 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   nav a{font-size:11.5px;letter-spacing:.06em}
   .logo{font-size:18px}
 }
+@media (max-width:640px){nav a[href="#network"]{display:none}}
 @media (max-width:440px){nav a[href="#about"]{display:none}nav{gap:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a::after{transition:none}}
 </style>
@@ -150,6 +183,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <nav aria-label="メインメニュー">
       <a href="#about">ABOUT</a>
       <a href="#service">SERVICE</a>
+      <a href="#network">NETWORK</a>
       <a href="#company">COMPANY</a>
       <a href="#contact">CONTACT</a>
     </nav>
@@ -159,10 +193,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <main id="top">
   <section class="hero">
     <div class="inner">
-      <h1>SAKAE<br>CARE<span>.</span></h1>
+      <div class="top">
+        <h1>SAKAE CARE.</h1>
+        <ul class="icons" aria-label="事業領域">
+          <li><img src="img/dx-k.svg" alt="" width="640" height="540"><b>DX</b></li>
+          <li><img src="img/medical-k.png" alt="" width="640" height="470"><b>MEDICAL</b></li>
+          <li><img src="img/care-k.png" alt="" width="640" height="549"><b>CARE</b></li>
+        </ul>
+      </div>
+      <svg class="line" viewBox="0 0 1200 120" aria-hidden="true"><path d="M0 60H520C520 35 540 20 560 20C580 20 590 40 600 60C610 80 620 100 640 100C660 100 680 85 680 60C680 35 660 20 640 20C620 20 610 40 600 60C590 80 580 100 560 100C540 100 520 85 520 60M680 60H1200" fill="none" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+      <p class="tag"><span>すべてのイノチを</span><svg class="inf" viewBox="0 0 220 110" aria-label="∞"><path d="M110 55C95 25 80 10 55 10C30 10 12 30 12 55C12 80 30 100 55 100C80 100 95 85 110 55C125 25 140 10 165 10C190 10 208 30 208 55C208 80 190 100 165 100C140 100 125 85 110 55Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/></svg><span>にツナぐ。</span></p>
+      <div class="base"><span>NERIMA</span><small>DX · MEDICAL · CARE</small></div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="inner">
       <div class="lead">
         <p class="name">株式会社さかえケアサービス<em>Sakae Care Service</em></p>
-        <p class="desc">すべてのイノチを∞にツナぐ。DX・医療・介護の3つの事業で、地域の医療と介護をつないでいます。</p>
+        <p class="desc">DX・医療・介護の3つの事業で、練馬区の医療と介護をつないでいます。</p>
       </div>
     </div>
   </section>
@@ -218,10 +267,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <article>
           <div class="no">02</div>
           <h3>医療</h3>
-          <p>病院の経営設計と、在宅での療養を支える訪問看護。</p>
+          <p>病院の経営設計と、在宅療養を支える看護の体制づくり。</p>
           <ul>
             <li><a href="service-hem.html">HEM（Hospital Extension Model）</a><small>病床を増やさず、病院の売上を外に拡張する経営モデル</small></li>
-            <li><a href="#nursing">さかえケア 訪問看護ステーション</a><small>医療処置・療養支援・リハビリ</small></li>
+            <li><a href="#nursing">訪問看護（2027年1月から医療法人社団コンパスへ）</a><small>グループホーム・練馬区内の在宅</small></li>
           </ul>
         </article>
         <article>
@@ -235,21 +284,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         </article>
       </div>
 
-      <h3 class="sub" id="nursing">さかえケア 訪問看護ステーション</h3>
-      <ul class="tags"><li>24時間365日対応</li><li>精神科訪問看護対応</li></ul>
+      <h3 class="sub" id="nursing">訪問看護ステーションの休止と移行</h3>
+      <ul class="tags"><li>2026年12月31日 休止</li><li>2027年1月〜 医療法人社団コンパス</li></ul>
       <div class="grid3 grid4">
-        <article><div class="no">01</div><h3>24時間365日営業</h3><p>必要時には緊急訪問ができる体制を整えています。</p></article>
-        <article><div class="no">02</div><h3>医療依存度の高い方への訪問</h3><p>難病、床ずれ、人工呼吸器、ターミナルケアなどご相談ください。</p></article>
-        <article><div class="no">03</div><h3>精神科訪問看護に対応</h3><p>精神科での勤務経験が豊富な看護師が在籍しています。</p></article>
-        <article><div class="no">04</div><h3>多職種連携の推進</h3><p>地域の医療機関、居宅介護支援事業所等と緊密な連携を図ります。</p></article>
+        <article><div class="no">01</div><h3>2026年12月31日で休止</h3><p>さかえケア 訪問看護ステーション（練馬本部）は、2026年12月31日をもって休止します。</p></article>
+        <article><div class="no">02</div><h3>医療法人社団コンパスへ移行</h3><p>2027年1月から、訪問看護は医療法人社団コンパスのみなし訪問看護として実施します。</p></article>
+        <article><div class="no">03</div><h3>グループホーム</h3><p>グループホームの医療連携は、医療法人社団コンパスが引き継ぎます。</p></article>
+        <article><div class="no">04</div><h3>練馬区内の在宅</h3><p>練馬区内のご自宅への訪問もご相談ください。地域・件数により個別に検討します。</p></article>
       </div>
       <dl class="table" style="margin-top:32px">
-        <div><dt>事業所</dt><dd>練馬本部</dd></div>
-        <div><dt>住所</dt><dd>〒176-0012　東京都練馬区豊玉北5-11-4</dd></div>
-        <div><dt>事業所番号</dt><dd>1362090290</dd></div>
-        <div><dt>ステーション番号</dt><dd>7294242</dd></div>
-        <div><dt>アクセス</dt><dd>大江戸線 練馬駅、西武有楽町線 練馬駅 徒歩7分</dd></div>
+        <div><dt>休止する事業所</dt><dd>さかえケア 訪問看護ステーション 練馬本部（事業所番号 1362090290）</dd></div>
+        <div><dt>休止日</dt><dd>2026年12月31日</dd></div>
+        <div><dt>2027年1月から</dt><dd>医療法人社団コンパス（みなし訪問看護）</dd></div>
+        <div><dt>ご相談</dt><dd>下記のお問い合わせから受け付けます</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="block" id="network">
+    <div class="inner">
+      <div class="head">
+        <h2>NETWORK<span class="jp">練馬区のネットワーク</span></h2>
+        <p>病院・救急、在宅診療、身元保証・終身サポートまで。練馬区の中で、必要な専門家へつなぐネットワークがグループの土台です。</p>
+      </div>
+      <div class="netgrid">
+        <div class=""><small>HOSPITAL & EMERGENCY</small><b>病院・救急</b><span>地域の病院・救急と、入退院・搬送の情報でつながる</span></div><div class=""><small>HOME MEDICAL CARE</small><b>在宅診療・訪問看護</b><span>医療法人社団コンパス（みなし訪問看護）</span></div><div class="me"><small>CARE</small><b>介護・施設</b><span>グループホーム・介護事業所の運営支援（さかえケアサービス）</span></div><div class=""><small>GOTOLIFE</small><b>身元保証・終身サポート</b><span>NPO法人 GO TO HAPPY LIFE</span></div><div class="core"><strong>NERIMA</strong><em>練馬区のネットワーク</em></div><div class=""><small>MANAGEMENT & DX</small><b>経営支援・DX</b><span>株式会社GMS／ｍやるゼ！</span></div><div class=""><small>PROFESSIONALS</small><b>士業・後見</b><span>弁護士・司法書士・税理士・社会保険労務士</span></div><div class=""><small>LIFE & TOWN</small><b>生活・地域</b><span>住まい・ペット・雇用・地域の企業</span></div><div class=""><small>PUBLIC</small><b>行政・地域包括</b><span>制度の情報と、相談窓口との連携</span></div>
+      </div>
     </div>
   </section>
 
@@ -260,8 +320,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       </div>
       <div class="partners">
         <a href="https://gms.115en.com/" target="_blank" rel="noopener"><span>株式会社GMS</span><span>医療・介護の経営支援</span></a>
-        <a href="https://tamjump.github.io/GoTo_Site/" target="_blank" rel="noopener"><span>特定非営利活動法人 GO TO HAPPY LIFE</span><span>NPO法人</span></a>
-        <a href="https://www.compass-dc.jp/" target="_blank" rel="noopener"><span>コンパスメディカルグループ</span><span>医療連携</span></a>
+        <a href="https://npo.115en.com/" target="_blank" rel="noopener"><span>特定非営利活動法人 GO TO HAPPY LIFE</span><span>身元保証・終身サポート（GOTOLIFE）</span></a>
+        <a href="https://www.compass-dc.jp/" target="_blank" rel="noopener"><span>医療法人社団コンパス</span><span>在宅診療・みなし訪問看護</span></a>
         <a href="https://medipass.co.jp/" target="_blank" rel="noopener"><span>株式会社メディパス</span><span>医療・介護</span></a>
       </div>
     </div>

@@ -84,6 +84,15 @@ section.block.band .netgrid .core{background:var(--hero-bg);color:#111;border-co
 section.block.band .netgrid .core em{color:#111}
 section.block.band::after{content:"∞";position:absolute;right:-.06em;bottom:-.34em;font-family:var(--en);font-weight:800;font-size:clamp(220px,34vw,520px);line-height:1;color:rgba(255,255,255,.16);pointer-events:none}
 section.block.band .inner{position:relative;z-index:1}
+
+/* 表題に∞のライン */
+.head::after{content:"";grid-column:1/-1;height:48px;margin-top:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 48'%3E%3Cpath d='M30 24C30 14 37 8 45 8C53 8 56 16 60 24C64 32 67 40 75 40C83 40 90 34 90 24C90 14 83 8 75 8C67 8 64 16 60 24C56 32 53 40 45 40C37 40 30 34 30 24Z' fill='%23C8467A' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0/120px 48px,linear-gradient(#111,#111) no-repeat 0 23px/100% 2px}
+section.block.band .head::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 48'%3E%3Cpath d='M30 24C30 14 37 8 45 8C53 8 56 16 60 24C64 32 67 40 75 40C83 40 90 34 90 24C90 14 83 8 75 8C67 8 64 16 60 24C56 32 53 40 45 40C37 40 30 34 30 24Z' fill='%23fff' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0/120px 48px,linear-gradient(#111,#111) no-repeat 0 23px/100% 2px}
+/* ∞の中だけ白 */
+.sk-inf path{fill:#fff;fill-opacity:0;animation:skdraw 2.6s cubic-bezier(.6,.1,.2,1) .2s forwards,skfill .9s ease 2.5s forwards}
+@keyframes skfill{to{fill-opacity:1}}
+@media (prefers-reduced-motion:reduce){.sk-inf path{fill-opacity:1}}
+section.block.band::after{content:"";right:-6vw;bottom:-8vw;width:min(720px,58vw);aspect-ratio:2/1;font-size:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 110'%3E%3Cpath d='M110 55C95 25 80 10 55 10C30 10 12 30 12 55C12 80 30 100 55 100C80 100 95 85 110 55C125 25 140 10 165 10C190 10 208 30 208 55C208 80 190 100 165 100C140 100 125 85 110 55Z' fill='%23fff' fill-opacity='.9' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E") no-repeat center/contain;opacity:.55}
 /* network */
 .netgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg);border-left:1px solid var(--line)}
 .netgrid>div{padding:22px 22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}

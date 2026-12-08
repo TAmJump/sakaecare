@@ -57,6 +57,24 @@ nav a:hover::after,nav a:focus-visible::after{right:0}
 .intro .name{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:.04em}
 .intro .name em{display:block;font-style:normal;font-size:.62em;font-weight:500;color:var(--muted);letter-spacing:.08em;margin-top:6px}
 .intro .desc{color:var(--muted);font-size:15px}
+
+/* さかえ：∞を主役にしたトップ */
+.hero.sk{align-items:flex-end}
+.sk-inf{position:absolute;z-index:0;right:-14vw;top:50%;transform:translateY(-50%);width:min(1400px,108vw);height:auto;pointer-events:none}
+.sk-inf path{fill:none;stroke:#fff;stroke-width:6;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:skdraw 2.6s cubic-bezier(.6,.1,.2,1) .2s forwards;opacity:.92}
+@keyframes skdraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.sk-inf path{animation:none;stroke-dashoffset:0}}
+.sk-eye{margin:0 0 clamp(20px,3vw,36px);font-family:var(--en);font-weight:800;font-size:clamp(13px,1.3vw,16px);letter-spacing:.24em;display:flex;gap:18px;flex-wrap:wrap}
+.sk-eye span{font-weight:700;opacity:.7}
+.sk-h{margin:0;font-weight:900;font-size:clamp(54px,9.4vw,150px);line-height:1.02;letter-spacing:-.03em}
+.sk-h b{font-family:var(--en);font-weight:800;font-size:1.25em;line-height:.8;color:#fff;-webkit-text-stroke:2px var(--hero-ink)}
+.sk-biz{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--hero-ink)}
+.sk-biz li{flex:1 1 0;min-width:120px;border-right:2px solid var(--hero-ink)}
+.sk-biz li:last-child{border-right:0}
+.sk-biz a{text-decoration:none;display:flex;align-items:baseline;gap:12px;padding:18px 18px 4px;font-family:var(--en);font-weight:800;font-size:clamp(22px,3.2vw,44px);letter-spacing:-.01em;color:var(--hero-ink)}
+.sk-biz li:first-child a{padding-left:0}
+.sk-biz small{font-size:.38em;letter-spacing:.14em}
+@media (max-width:560px){.sk-inf{right:-40vw;width:150vw;top:38%}.sk-biz li{min-width:0}.sk-biz a{padding:12px 8px 4px;font-size:clamp(15px,5vw,22px);flex-direction:column;gap:2px}.sk-biz small{font-size:10px}}
 /* network */
 .netgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--fg);border-left:1px solid var(--line)}
 .netgrid>div{padding:22px 22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
@@ -191,19 +209,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </header>
 
 <main id="top">
-  <section class="hero">
+  <section class="hero sk">
+    <svg class="sk-inf" viewBox="0 0 220 110" aria-hidden="true"><path pathLength="1" d="M110 55C95 25 80 10 55 10C30 10 12 30 12 55C12 80 30 100 55 100C80 100 95 85 110 55C125 25 140 10 165 10C190 10 208 30 208 55C208 80 190 100 165 100C140 100 125 85 110 55Z"/></svg>
     <div class="inner">
-      <div class="top">
-        <h1>SAKAE CARE.</h1>
-        <ul class="icons" aria-label="事業領域">
-          <li><img src="img/dx-k.svg" alt="" width="640" height="540"><b>DX</b></li>
-          <li><img src="img/medical-k.png" alt="" width="640" height="470"><b>MEDICAL</b></li>
-          <li><img src="img/care-k.png" alt="" width="640" height="549"><b>CARE</b></li>
-        </ul>
-      </div>
-      <svg class="line" viewBox="0 0 1200 120" aria-hidden="true"><path d="M0 60H520C520 35 540 20 560 20C580 20 590 40 600 60C610 80 620 100 640 100C660 100 680 85 680 60C680 35 660 20 640 20C620 20 610 40 600 60C590 80 580 100 560 100C540 100 520 85 520 60M680 60H1200" fill="none" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
-      <p class="tag"><span>すべてのイノチを</span><svg class="inf" viewBox="0 0 220 110" aria-label="∞"><path d="M110 55C95 25 80 10 55 10C30 10 12 30 12 55C12 80 30 100 55 100C80 100 95 85 110 55C125 25 140 10 165 10C190 10 208 30 208 55C208 80 190 100 165 100C140 100 125 85 110 55Z" fill="none" stroke="currentColor" stroke-width="16" stroke-linejoin="round"/></svg><span>にツナぐ。</span></p>
-      <div class="base"><span>NERIMA</span><small>DX · MEDICAL · CARE</small></div>
+      <p class="sk-eye">SAKAE CARE SERVICE<span>NERIMA, TOKYO</span></p>
+      <h1 class="sk-h">すべての<br>イノチを、<br><b>∞</b>に<br>ツナぐ。</h1>
+      <ol class="sk-biz">
+        <li><a href="#service"><small>01</small>DX</a></li>
+        <li><a href="#service"><small>02</small>MEDICAL</a></li>
+        <li><a href="#service"><small>03</small>CARE</a></li>
+      </ol>
     </div>
   </section>
 

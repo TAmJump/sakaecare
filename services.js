@@ -9,9 +9,9 @@ var SERVICES_DATA = {
           "name": { "ja": "DXソリューション", "en": "DX Solutions" },
           "products": [
             {
-              "name": { "ja": "MedAdapt", "en": "MedAdapt" },
+              "name": { "ja": "ｍやるゼ！", "en": "ｍやるゼ！" },
               "desc": { "ja": "医療介護連携OS", "en": "Medical Care Collaboration OS" },
-              "url": "https://medadapt.scsgo.co.jp/",
+              "url": "https://myaruze.115en.com/",
               "icon": ""
             }
           ]

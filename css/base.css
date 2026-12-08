@@ -4,10 +4,10 @@
 
 :root {
     /* ── Brand palette ── */
-    --primary: #E8A600;
-    --primary-dark: #C48E00;
-    --primary-pale: #FFF8E6;
-    --primary-light: #F5D57A;
+    --primary: #C8467A;
+    --primary-dark: #A0335F;
+    --primary-pale: #FBEEF3;
+    --primary-light: #E79BB8;
 
     /* ── Neutrals（やや暖色寄り） ── */
     --black: #1e1e1e;
